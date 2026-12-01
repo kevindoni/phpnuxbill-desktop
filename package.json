@@ -1,0 +1,36 @@
+{
+  "name": "phpnuxbill-desktop",
+  "version": "1.0.0",
+  "description": "Desktop app Electron for phpNuxBill - PPPoE customers with debt management",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish=never"
+  },
+  "build": {
+    "appId": "com.phpnuxbill.desktop",
+    "productName": "PhpNuxBill Desktop",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!database/**",
+      "!mikrotik-backend/**",
+      "!dist/**"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "qrcode": "^1.5.4",
+    "whatsapp-web.js": "^1.34.8"
+  }
+}

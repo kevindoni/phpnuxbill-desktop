@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhpNuxBill Desktop - PPPoE</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">P</div>
+                <div class="brand-text">
+                    <h1>PhpNuxBill</h1>
+                    <p>Desktop &middot; PPPoE</p>
+                </div>
+                <button class="collapse-btn" id="btn-collapse" title="Minimalkan sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+            </div>
+
+            <nav class="nav">
+                <div class="nav-group">
+                    <button class="nav-item active" data-section="dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="nav-item" data-section="customers">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>Pelanggan</span>
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Penjualan</div>
+                    <button class="nav-item" data-section="debts">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        <span>Utang &amp; Tagihan</span>
+                        <span class="nav-badge" id="nav-debt-count">0</span>
+                    </button>
+                    <button class="nav-item" data-section="recharge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        <span>Isi Ulang</span>
+                    </button>
+                    <button class="nav-item" data-section="active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span>Pelanggan Aktif</span>
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Paket &amp; Jaringan</div>
+                    <button class="nav-item" data-section="monitor">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        <span>Monitor PPPoE</span>
+                    </button>
+                    <button class="nav-item" data-section="plans">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        <span>Paket PPPoE</span>
+                    </button>
+                    <button class="nav-item" data-section="bandwidths">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                        <span>Bandwidth</span>
+                    </button>
+                    <button class="nav-item" data-section="routers">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="17.5" r="1"/><circle cx="10" cy="17.5" r="1"/><path d="M18 17.5h2"/><path d="M12 2v7"/><path d="m8.5 5.5 3.5 3.5 3.5-3.5"/></svg>
+                        <span>Router</span>
+                    </button>
+                    <button class="nav-item" data-section="queues">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                        <span>Queue &amp; Profil</span>
+                    </button>
+                    <button class="nav-item" data-section="pools">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        <span>IP Pool</span>
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Laporan</div>
+                    <button class="nav-item" data-section="reports-daily">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>Laporan Harian</span>
+                    </button>
+                    <button class="nav-item" data-section="reports-history">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+                        <span>Riwayat Aktivasi</span>
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Aplikasi</div>
+                    <button class="nav-item" data-section="settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span>Pengaturan</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="dot"></span>
+                <span>PhpNuxBill Desktop v2.2</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- ============ DASHBOARD ============ -->
+            <section id="dashboard" class="section active">
+                <div class="content-header">
+                    <div><h2>Dashboard</h2><p>Ringkasan pelanggan PPPoE, pendapatan, dan tagihan</p></div>
+                </div>
+                <div class="stat-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                        <div><h3>Total Pelanggan</h3><div class="stat-value" id="stat-customers">0</div></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                        <div><h3>Layanan Aktif</h3><div class="stat-value" id="stat-active">0</div></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                        <div><h3>Total Pendapatan</h3><div class="stat-value" id="stat-income">Rp 0</div></div>
+                    </div>
+                    <div class="card stat-card danger">
+                        <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                        <div><h3>Total Utang</h3><div class="stat-value" id="stat-debt">Rp 0</div></div>
+                    </div>
+                    <div class="card stat-card warning">
+                        <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                        <div><h3>Overdue</h3><div class="stat-value" id="stat-overdue">0</div></div>
+                    </div>
+                </div>
+
+                <div class="table-container" style="margin-bottom:14px;">
+                    <h3>Perlu Tindakan <small class="muted" style="font-weight:500; font-size:12px; margin-left:8px;">jatuh tempo &le;7 hari &middot; tagihan belum dibayar</small></h3>
+                    <table>
+                        <thead>
+                            <tr><th>Pelanggan</th><th>Keterangan</th><th style="text-align:right;">Jumlah</th><th>Jatuh Tempo</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="todo-tbody"><tr><td colspan="5" class="muted" style="text-align:center;">memuat…</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="grid-2">
+                    <div class="card chart-container">
+                        <div class="card-title">Pendapatan 6 Bulan <small>transaksi lunas</small></div>
+                        <div class="chart-box"><canvas id="income-chart"></canvas></div>
+                    </div>
+                    <div class="card chart-container">
+                        <div class="card-title">Komposisi Paket <small>semua transaksi</small></div>
+                        <div class="chart-box"><canvas id="plan-chart"></canvas></div>
+                    </div>
+                </div>
+                <div class="card chart-container" style="margin-bottom:14px;">
+                    <div class="card-title">Utang per Pelanggan <small>belum dibayar</small></div>
+                    <div class="chart-box"><canvas id="debt-chart"></canvas></div>
+                </div>
+                <div class="table-container">
+                    <h3>Transaksi Terakhir</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Invoice</th><th>Username</th><th>Paket</th><th>Jumlah</th><th>Tanggal</th><th>Metode</th></tr>
+                        </thead>
+                        <tbody id="recent-payments"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ CUSTOMERS ============ -->
+            <section id="customers" class="section">
+                <div class="content-header">
+                    <div><h2>Pelanggan</h2><p>Field mengikuti tbl_customers phpNuxBill (PPPoE)</p></div>
+                    <div class="header-actions">
+                        <div class="search-bar">
+                            <input type="text" id="customer-search" placeholder="Cari nama / pppoe username...">
+                            <button class="btn btn-ghost" id="btn-export-customers">Export CSV</button>
+                            <button class="btn btn-primary" id="btn-add-customer">+ Pelanggan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Nama</th><th>PPPoE User</th><th>Paket</th><th>Aktif s/d</th><th>Saldo</th><th>Utang</th><th>Status</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="customers-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ ACTIVE SERVICES ============ -->
+            <section id="active" class="section">
+                <div class="content-header">
+                    <div><h2>Pelanggan Aktif</h2><p>Isi ulang yang belum kedaluwarsa</p></div>
+                    <div class="header-actions">
+                        <button class="btn btn-ghost" id="btn-export-active">Export CSV</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Invoice</th><th>Pelanggan</th><th>PPPoE User</th><th>Paket</th><th>Aktivasi</th><th>Kedaluwarsa</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="active-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ RECHARGE ============ -->
+            <section id="recharge" class="section">
+                <div class="content-header">
+                    <div><h2>Isi Ulang</h2><p>Aktivasi paket PPPoE — bayar langsung atau catat sebagai utang</p></div>
+                    <div class="header-actions">
+                        <div class="search-bar">
+                            <input type="text" id="recharge-search" placeholder="Cari invoice / pelanggan...">
+                            <select id="recharge-status">
+                                <option value="all">Semua status</option>
+                                <option value="paid">Lunas</option>
+                                <option value="unpaid">Belum dibayar</option>
+                            </select>
+                            <button class="btn btn-ghost" id="btn-export-recharge">Export CSV</button>
+                            <button class="btn btn-primary" id="btn-recharge">Isi Ulang</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                        <div><h3>Transaksi Bulan Ini</h3><div class="stat-value" id="rchg-month">0</div></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                        <div><h3>Pendapatan Bulan Ini</h3><div class="stat-value" id="rchg-income">Rp 0</div></div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Invoice</th><th>Pelanggan</th><th>Paket</th><th>Jumlah</th><th>Metode</th><th>Aktivasi</th><th>Kedaluwarsa</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="recharge-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ MONITOR PPPOE ============ -->
+            <section id="monitor" class="section">
+                <div class="content-header">
+                    <div><h2>Monitor PPPoE</h2><p>Sesi PPPoE yang sedang online — live dari Mikrotik (API port 8728, v6 &amp; v7)</p></div>
+                    <div class="header-actions">
+                        <div class="search-bar">
+                            <select id="mon-router"></select>
+                            <select id="mon-refresh">
+                                <option value="0">Auto: off</option>
+                                <option value="5">Auto: 5 detik</option>
+                                <option value="10" selected>Auto: 10 detik</option>
+                                <option value="30">Auto: 30 detik</option>
+                            </select>
+                            <button class="btn btn-primary" id="btn-mon-refresh">Refresh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                        <div><h3>Sesi Online</h3><div class="stat-value" id="mon-online">0</div></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="17.5" r="1"/><circle cx="10" cy="17.5" r="1"/><path d="M18 17.5h2"/></svg></div>
+                        <div><h3>RouterOS</h3><div class="stat-value" id="mon-version" style="font-size:15px;">-</div></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <div><h3>Uptime Router</h3><div class="stat-value" id="mon-uptime" style="font-size:15px;">-</div></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="12" width="20" height="9" rx="2"/><path d="M16 6l-4 6-4-6"/><circle cx="12" cy="4" r="2"/></svg></div>
+                        <div><h3>CPU Load</h3><div class="stat-value" id="mon-cpu">0%</div></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                        <div><h3>Pelanggan Offline</h3><div class="stat-value" id="mon-offline">-</div></div>
+                    </div>
+                </div>
+
+                <div id="mon-status" class="hint" style="display:none;"></div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>PPPoE User</th><th>IP Address</th><th>Caller ID (MAC)</th><th>Uptime</th><th>Service</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="mon-tbody"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-container" style="margin-top:14px;">
+                    <table>
+                        <thead>
+                            <tr><th colspan="5" style="font-size:13px;">Pelanggan Offline <span class="muted" style="font-weight:400;">— layanan aktif (belum jatuh tempo) tapi tidak terhubung; pelanggan Blokir tidak dihitung</span></th></tr>
+                            <tr><th>Pelanggan</th><th>PPPoE User</th><th>Paket</th><th>Aktif s/d</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="mon-offline-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ PLANS ============ -->
+            <section id="plans" class="section">
+                <div class="content-header">
+                    <div><h2>Paket PPPoE</h2><p>Daftar paket internet tipe PPPOE (tbl_plans)</p></div>
+                    <div class="header-actions">
+                        <div class="search-bar">
+                            <input type="text" id="plan-search" placeholder="Cari berdasarkan nama...">
+                            <select id="plan-f-status">
+                                <option value="all">Semua Status</option>
+                                <option value="1">Aktif</option>
+                                <option value="0">Nonaktif</option>
+                            </select>
+                            <select id="plan-f-prepaid">
+                                <option value="all">Prabayar &amp; Pascabayar</option>
+                                <option value="yes">Prabayar</option>
+                                <option value="no">Pascabayar</option>
+                            </select>
+                            <select id="plan-f-router">
+                                <option value="all">Semua Lokasi</option>
+                            </select>
+                            <button class="btn btn-primary" id="btn-add-plan">+ Paket</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Nama Paket</th><th>Jenis</th><th>Bandwidth</th><th>Harga</th><th>Masa Aktif</th><th>IP Pool</th><th>Lokasi / Perangkat</th><th>Status</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="plans-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ BANDWIDTHS ============ -->
+            <section id="bandwidths" class="section">
+                <div class="content-header">
+                    <div><h2>Bandwidth</h2><p>Profil kecepatan untuk paket (tbl_bandwidth) — termasuk burst ala Mikrotik</p></div>
+                    <div class="header-actions">
+                        <button class="btn btn-ghost" id="btn-gen-bw">Generate Otomatis</button>
+                        <button class="btn btn-primary" id="btn-add-bandwidth">+ Bandwidth</button>
+                    </div>
+                </div>
+                <div class="bw-grid" id="bandwidths-grid"></div>
+            </section>
+
+            <!-- ============ DEBTS ============ -->
+            <section id="debts" class="section">
+                <div class="content-header">
+                    <div><h2>Utang &amp; Tagihan</h2><p>Pantau recharge yang belum dibayar dan proses pembayarannya</p></div>
+                    <div class="header-actions">
+                        <div class="search-bar">
+                            <input type="text" id="debt-search" placeholder="Cari pelanggan...">
+                            <select id="debt-filter">
+                                <option value="unpaid" selected>Belum dibayar</option>
+                                <option value="paid">Sudah dibayar</option>
+                                <option value="all">Semua</option>
+                            </select>
+                            <button class="btn btn-ghost" id="btn-export-debts">Export CSV</button>
+                            <button class="btn btn-success" id="btn-pay-partial">Bayar Cicilan</button>
+                            <button class="btn btn-primary" id="btn-wa-all">Kirim Semua WA</button>
+                            <button class="btn btn-success" id="btn-gen-debts" title="Buat tagihan bulan ini untuk semua pelanggan aktif yang belum punya tagihan bulan ini">Generate Tagihan Bulan Ini</button>
+                            <button class="btn btn-primary" id="btn-add-debt">+ Tagihan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Pelanggan</th><th>PPPoE User</th><th>Keterangan</th><th>Jumlah</th><th>Jatuh Tempo</th><th>Terlambat</th><th>Status</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="debts-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ REPORTS DAILY ============ -->
+            <section id="reports-daily" class="section">
+                <div class="content-header">
+                    <div><h2>Laporan Harian</h2><p>Transaksi per rentang tanggal</p></div>
+                    <div class="header-actions">
+                        <div class="search-bar">
+                            <input type="date" id="rep-from">
+                            <input type="date" id="rep-to">
+                            <button class="btn btn-ghost" id="btn-export-report">Export CSV</button>
+                            <button class="btn btn-primary" id="btn-run-report">Tampilkan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                        <div><h3>Total Pendapatan</h3><div class="stat-value" id="rep-total">Rp 0</div></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                        <div><h3>Jumlah Transaksi</h3><div class="stat-value" id="rep-count">0</div></div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Invoice</th><th>Username</th><th>Paket</th><th>Jumlah</th><th>Tanggal</th><th>Metode</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="rep-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ REPORTS HISTORY ============ -->
+            <section id="reports-history" class="section">
+                <div class="content-header">
+                    <div><h2>Riwayat Aktivasi</h2><p>Semua isi ulang yang pernah dicatat</p></div>
+                    <div class="header-actions">
+                        <div class="search-bar">
+                            <input type="text" id="history-search" placeholder="Cari invoice / pelanggan...">
+                            <select id="history-status">
+                                <option value="all">Semua status</option>
+                                <option value="paid">Lunas</option>
+                                <option value="unpaid">Belum dibayar</option>
+                            </select>
+                            <button class="btn btn-ghost" id="btn-export-history">Export CSV</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Invoice</th><th>Pelanggan</th><th>Username</th><th>Paket</th><th>Jumlah</th><th>Aktivasi</th><th>Kedaluwarsa</th><th>Metode</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="history-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ ROUTERS ============ -->
+            <section id="routers" class="section">
+                <div class="content-header">
+                    <div><h2>Router</h2><p>Kontrol panel Mikrotik — status &amp; trafik realtime</p></div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="btn-add-router">+ Router</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Nama</th><th>Host : Port</th><th>RouterOS</th><th>CPU</th><th>Sesi</th><th>Username</th><th>Status</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="routers-tbody"></tbody>
+                    </table>
+                </div>
+
+                <div class="card rt-traffic-card">
+                    <div class="rt-traffic-head">
+                        <strong>Trafik Internet</strong>
+                        <select id="rt-iface" class="form-control" style="width:auto;padding:5px 10px;"><option value="total">Total semua interface aktif</option></select>
+                        <div class="rt-rxtx">
+                            <div class="rtx rxd">↓ <b id="rt-rx-now">0.00</b> Mbps unduh</div>
+                            <div class="rtx rxt">↑ <b id="rt-tx-now">0.00</b> Mbps unggah</div>
+                        </div>
+                    </div>
+                    <div class="rt-chart-wrap">
+                        <div class="rt-empty" id="rt-traffic-empty">menunggu data realtime dari router…</div>
+                        <canvas id="router-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ QUEUES & PROFILES ============ -->
+            <section id="queues" class="section">
+                <div class="content-header">
+                    <div><h2>Queue &amp; Profil</h2><p>Pembatas speed (simple queue) sesi aktif dan profil PPPoE di router — realtime</p></div>
+                    <div class="header-actions">
+                        <div class="search-bar">
+                            <select id="q-router"></select>
+                            <select id="q-refresh">
+                                <option value="0">Auto: off</option>
+                                <option value="5">Auto: 5 detik</option>
+                                <option value="10" selected>Auto: 10 detik</option>
+                                <option value="30">Auto: 30 detik</option>
+                            </select>
+                            <button class="btn btn-primary" id="btn-q-refresh">Refresh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="q-status" class="hint" style="display:none;"></div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th colspan="6" style="font-size:13px;">Simple Queue Aktif <span class="muted" style="font-weight:400;">— dibuat otomatis dari profil PPPoE untuk tiap sesi yang online</span></th></tr>
+                            <tr><th>Pelanggan</th><th>Target</th><th>Batas (naik/turun)</th><th>Speed kini (naik/turun)</th><th>Total terpakai</th><th>Pelanggan (app)</th></tr>
+                        </thead>
+                        <tbody id="q-tbody"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-container" style="margin-top:14px;">
+                    <table>
+                        <thead>
+                            <tr><th colspan="5" style="font-size:13px;">Profil PPPoE di Router <span class="muted" style="font-weight:400;">— sumber pembatas speed; mengubah di sini berlaku ke semua pelanggan profil tersebut</span></th></tr>
+                            <tr><th>Profil</th><th>Rate Limit (naik/turun)</th><th>Pool IP</th><th>Pelanggan aktif (app)</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="qp-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ POOLS ============ -->
+            <section id="pools" class="section">
+                <div class="content-header">
+                    <div><h2>IP Pool</h2><p>Pool alamat IP PPPoE (tbl_pool)</p></div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="btn-add-pool">+ Pool</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Nama Pool</th><th>Range IP</th><th>Router</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="pools-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============ SETTINGS ============ -->
+            <section id="settings" class="section">
+                <div class="content-header">
+                    <div><h2>Pengaturan</h2><p>General Settings, import data, dan informasi aplikasi</p></div>
+                </div>
+
+                <div class="card" style="margin-bottom:14px; padding:14px 18px;">
+                    <div class="card-title">WhatsApp Bot <small id="wa-status-text">Belum terpasang</small></div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <button class="btn btn-primary btn-sm" id="btn-wa-connect">Pasang / Scan QR</button>
+                        <button class="btn btn-danger btn-sm" id="btn-wa-logout" style="display:none;">Putuskan</button>
+                        <span id="wa-queue-line" class="muted" style="font-size:12px;"></span>
+                    </div>
+                    <div class="muted" style="font-size:11.5px; margin-top:6px;">Nomor khusus ISP (bukan nomor pribadi) · QR cukup dipindai sekali, sesi tersimpan di komputer ini</div>
+
+                    <div style="border-top:1px solid #e2e8f0; margin:12px 0;"></div>
+
+                    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+                        <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+                            <input type="checkbox" id="wa-auto"> Kirim otomatis tiap hari jam
+                            <input type="time" id="wa-auto-time" value="09:00" style="width:90px;">
+                        </label>
+                        <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+                            Jeda antar pesan
+                            <input type="number" id="wa-delay-min" min="5" max="600" value="20" style="width:60px;"> –
+                            <input type="number" id="wa-delay-max" min="5" max="600" value="40" style="width:60px;"> detik
+                        </label>
+                    </div>
+
+                    <label style="font-size:13px; font-weight:600;">Template Pengingat Hutang <span class="muted" style="font-weight:400;">(layanan putus)</span></label>
+                    <textarea id="wa-template" rows="4" style="width:100%; margin-top:4px;"></textarea>
+                    <div class="muted" style="font-size:11.5px; margin-top:3px;">
+                        Variabel: <b>{nama}</b> {deskripsi} <b>{jumlah}</b> {jatuh_tempo} {isp}
+                    </div>
+
+                    <label style="font-size:13px; font-weight:600; display:block; margin-top:10px;">Template Pengingat Halus <span class="muted" style="font-weight:400;">(hutang tapi layanan masih aktif / sudah di-isi-ulang)</span></label>
+                    <textarea id="wa-template-aktif" rows="4" style="width:100%; margin-top:4px;"></textarea>
+                    <div class="muted" style="font-size:11.5px; margin-top:3px;">
+                        Variabel: {nama} {deskripsi} {jumlah} <b>{aktif_sampai}</b> {isp}
+                    </div>
+
+                    <label style="font-size:13px; font-weight:600; display:block; margin-top:10px;">Template Konfirmasi Isi Ulang <span class="muted" style="font-weight:400;">(dikirim otomatis saat pembayaran cash/lunas dicatat)</span></label>
+                    <textarea id="wa-template-receipt" rows="4" style="width:100%; margin-top:4px;"></textarea>
+                    <div class="muted" style="font-size:11.5px; margin-top:3px;">
+                        Variabel: {nama} <b>{paket}</b> {jumlah} <b>{kedaluwarsa}</b> {metode} {isp}
+                    </div>
+
+                    <label style="font-size:13px; font-weight:600; display:block; margin-top:10px;">Template Pengingat Perpanjangan <span class="muted" style="font-weight:400;">(otomatis H-3 sebelum masa aktif habis)</span></label>
+                    <textarea id="wa-template-renew" rows="4" style="width:100%; margin-top:4px;"></textarea>
+                    <div class="muted" style="font-size:11.5px; margin-top:3px;">
+                        Variabel: {nama} <b>{paket}</b> {jumlah} <b>{jatuh_tempo}</b> {isp} — dikirim otomatis sekali (H-3) bersama jadwal kirim otomatis harian
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                        <button class="btn btn-primary btn-sm" id="btn-wa-savecfg">Simpan Pengaturan Bot</button>
+                        <input type="text" id="wa-test-num" placeholder="62xxx — nomor uji" style="width:170px;">
+                        <button class="btn btn-ghost btn-sm" id="btn-wa-test">Kirim Tes</button>
+                    </div>
+
+                    <div style="border-top:1px solid #e2e8f0; margin:12px 0;"></div>
+                    <label style="font-size:13px; font-weight:600;">Log Kirim Terakhir</label>
+                    <div id="wa-logs" class="muted" style="font-size:12px; margin-top:4px; max-height:96px; overflow-y:auto;"></div>
+                </div>
+
+                <div class="card" style="margin-bottom:14px; padding:14px 18px;">
+                    <div class="card-title">Otomatis: Isolir &amp; Aktifasi <small id="ai-status">nonaktif</small></div>
+                    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:8px;">
+                        <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+                            <input type="checkbox" id="ai-enabled"> Aktifkan isolir otomatis
+                        </label>
+                        <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+                            Toleransi telat
+                            <input type="number" id="ai-grace" min="0" max="60" value="1" style="width:56px;"> hari setelah masa aktif habis
+                        </label>
+                    </div>
+                    <div class="muted" style="font-size:11.5px;">
+                        Sekali sehari (dan tiap 30 menit saat aplikasi terbuka): pelanggan yang masanya lewat melewati toleransi otomatis dipindah ke profil <b>Blokir</b>; yang sudah di-isi-ulang tapi masih Blokir otomatis diaktifkan kembali ke profil paketnya. Perubahan diterapkan ke router dalam satu koneksi (aman untuk tunnel).
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                        <button class="btn btn-primary btn-sm" id="btn-ai-save">Simpan Otomatis</button>
+                        <button class="btn btn-ghost btn-sm" id="btn-ai-run">Jalankan Pemeriksaan Sekarang</button>
+                    </div>
+                    <div id="ai-result" class="test-result" style="display:none; margin-top:8px;"></div>
+                </div>
+                <div class="settings-grid">
+                    <div class="card chart-container settings-form-card">
+                        <div class="card-title">General Settings <small>tersimpan di appconfig</small></div>
+                        <form id="settings-form">
+                            <div class="form-group">
+                                <label>Nama Perusahaan / ISP *</label>
+                                <input type="text" id="st-company" placeholder="cth: ISP Bersama Net" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Alamat</label>
+                                <input type="text" id="st-address" placeholder="cth: Jl. Raya No. 10">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Telepon</label>
+                                    <input type="text" id="st-phone" placeholder="cth: 0812-3456-7890">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="st-email" placeholder="cth: admin@isp.com">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Catatan Invoice</label>
+                                <input type="text" id="st-note" placeholder="cth: Bayar sebelum tgl 10">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">Simpan Pengaturan</button>
+                                <span id="st-saved" class="save-ok" style="display:none;">✓ Tersimpan</span>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="settings-side">
+                        <div class="card import-card">
+                            <div class="import-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <h3>Import Data phpNuxBill</h3>
+                            <p>One-time: baca dump MySQL <span class="mono">.sql</span> dan pindahkan ke SQLite lokal — pelanggan PPPoE, paket, bandwidth + rate-limit, pool, router (host:port didukung), transaksi. Aplikasi tetap 100% SQLite tanpa MySQL.</p>
+                            <button class="btn btn-primary" id="btn-import-sql" style="width:100%; justify-content:center;">Pilih File &amp; Import</button>
+                            <div id="import-result" class="test-result" style="display:none;"></div>
+                        </div>
+
+                        <div class="card chart-container">
+                            <div class="card-title">Backup Database</div>
+                            <div class="muted" style="font-size:11.5px;">Backup otomatis 1× per hari saat aplikasi dibuka; maksimal 7 backup harian + 5 backup manual terakhir disimpan di folder database.</div>
+                            <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                                <button class="btn btn-success btn-sm" id="btn-backup-now">Backup Sekarang</button>
+                                <button class="btn btn-ghost btn-sm" id="btn-open-db">Buka Folder Database</button>
+                            </div>
+                            <div id="backup-result" class="test-result" style="display:none;"></div>
+                        </div>
+
+                        <div class="card chart-container">
+                            <div class="card-title">Tentang Aplikasi</div>
+                            <div id="about-rows"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card chart-container" style="margin-top:16px;">
+                    <div class="card-title">Data Aplikasi <small>real-time dari SQLite</small></div>
+                    <div class="about-chips" id="about-chips"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ============ MODALS ============ -->
+    <div id="customer-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="customer-modal">&times;</span>
+            <h2 id="customer-modal-title">Tambah Pelanggan PPPoE</h2>
+            <form id="customer-form">
+                <input type="hidden" id="cu-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Lengkap *</label>
+                        <input type="text" id="cu-fullname" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username *</label>
+                        <input type="text" id="cu-username" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>PPPoE Username</label>
+                        <input type="text" id="cu-pppoe-username">
+                    </div>
+                    <div class="form-group">
+                        <label>PPPoE Password</label>
+                        <input type="text" id="cu-pppoe-password">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>IP PPPoE (statis)</label>
+                        <input type="text" id="cu-pppoe-ip" placeholder="kosongkan untuk otomatis">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="cu-status">
+                            <option value="Active">Active</option>
+                            <option value="Suspended">Suspended</option>
+                            <option value="Banned">Banned</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Alamat</label>
+                    <input type="text" id="cu-address">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Telepon</label>
+                        <input type="text" id="cu-phone">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="cu-email">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Simpan Pelanggan</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="debt-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="debt-modal">&times;</span>
+            <h2>Tambah Tagihan</h2>
+            <form id="debt-form">
+                <div class="form-group">
+                    <label>Pelanggan *</label>
+                    <select id="db-customer" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <input type="text" id="db-description" value="Tagihan bulanan">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jumlah (Rp) *</label>
+                        <input type="number" id="db-amount" step="1000" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Jatuh Tempo</label>
+                        <input type="date" id="db-due">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Simpan Tagihan</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="wa-modal" class="modal">
+        <div class="modal-content" style="max-width:340px; text-align:center;">
+            <span class="close" data-close="wa-modal">&times;</span>
+            <h2>Pasang WhatsApp Bot</h2>
+            <img id="wa-qr-img" alt="QR" style="display:none; width:260px; margin:10px auto;">
+            <p id="wa-qr-hint" class="muted">Menyambungkan…</p>
+            <p class="muted" style="font-size:12px;">WhatsApp di HP → <b>Perangkat Tertaut</b> → Pindai QR ini. Sesi tersimpan — QR cukup dipindai sekali.</p>
+        </div>
+    </div>
+
+    <div id="pay-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="pay-modal">&times;</span>
+            <h2>Bayar Tagihan</h2>
+            <p id="pay-info"></p>
+            <form id="pay-form">
+                <input type="hidden" id="pay-debt-id">
+                <div class="form-group">
+                    <label>Metode Pembayaran</label>
+                    <select id="pay-method">
+                        <option value="Cash">Cash</option>
+                        <option value="Transfer">Transfer Bank</option>
+                        <option value="E-Wallet">E-Wallet</option>
+                        <option value="QRIS">QRIS</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">Konfirmasi Pembayaran</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="recharge-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="recharge-modal">&times;</span>
+            <h2>Isi Ulang Paket</h2>
+            <form id="recharge-form">
+                <div class="form-group">
+                    <label>Pelanggan *</label>
+                    <select id="rc-customer" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Paket PPPoE *</label>
+                    <select id="rc-plan" required></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Metode</label>
+                        <select id="rc-method">
+                            <option value="Cash">Cash</option>
+                            <option value="Transfer">Transfer Bank</option>
+                            <option value="E-Wallet">E-Wallet</option>
+                            <option value="QRIS">QRIS</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pembayaran</label>
+                        <select id="rc-paid">
+                            <option value="1">Bayar sekarang</option>
+                            <option value="0">Catat sebagai utang</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="hint" id="rc-preview"></p>
+                <button type="submit" class="btn btn-success">Proses Isi Ulang</button>
+            </form>
+        </div>
+    </div>
+    <div id="plan-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="plan-modal">&times;</span>
+            <h2 id="plan-modal-title">Tambah Paket PPPoE</h2>
+            <form id="plan-form">
+                <input type="hidden" id="pl-id">
+                <div class="form-section">Paket</div>
+                <div class="form-group">
+                    <label>Nama Paket *</label>
+                    <input type="text" id="pl-name" placeholder="cth: Rumahan 20" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Bandwidth *</label>
+                        <select id="pl-bandwidth" required>
+                            <option value="">- pilih bandwidth -</option>
+                        </select>
+                        <div class="muted" id="pl-bw-hint" style="display:none; margin-top:4px;">Belum ada bandwidth — buat dulu di menu Bandwidth</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Harga (Rp) *</label>
+                        <input type="number" id="pl-price" step="1000" min="0" placeholder="cth: 100000" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Harga Sebelum Diskon (Rp)</label>
+                        <input type="number" id="pl-price-old" step="1000" min="0" placeholder="untuk tarif diskon">
+                    </div>
+                    <div class="form-group">
+                        <label>Jenis Pembayaran</label>
+                        <select id="pl-prepaid">
+                            <option value="yes" selected>Prabayar</option>
+                            <option value="no">Pascabayar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">Masa Aktif &amp; Tagihan</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Periode</label>
+                        <select id="pl-validity-unit">
+                            <option value="Days">Days</option>
+                            <option value="Months">Months</option>
+                            <option value="Period" selected>Period</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="pl-validity-group">
+                        <label>Masa Aktif (hari/bulan)</label>
+                        <input type="number" id="pl-validity" min="1" value="30" required>
+                    </div>
+                </div>
+                <div class="form-group" id="pl-expired-date-group">
+                    <label>Tanggal Tagihan (1-28, mis. 20 atau 25)</label>
+                    <input type="number" id="pl-expired-date" min="1" max="28" value="20">
+                </div>
+
+                <div class="form-section">Jaringan</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Perangkat</label>
+                        <input type="text" id="pl-device" list="device-list" placeholder="MikrotikPppoe">
+                        <datalist id="device-list">
+                            <option value="MikrotikPppoe">
+                            <option value="MikrotikHotspot">
+                            <option value="RadiusPppoe">
+                            <option value="Dummy">
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label>Router</label>
+                        <select id="pl-router"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>IP Pool</label>
+                        <select id="pl-pool"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Saat Telat Bayar → Pool Blokir</label>
+                        <select id="pl-block-pool"></select>
+                    </div>
+                </div>
+
+                <div class="form-section">Lainnya</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jenis Paket</label>
+                        <select id="pl-plan-type">
+                            <option value="Personal" selected>Pribadi</option>
+                            <option value="Business">Bisnis</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="pl-enabled">
+                            <option value="1" selected>Enabled</option>
+                            <option value="0">Disabled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tindakan Kedaluwarsa (pindah ke paket)</label>
+                        <select id="pl-plan-expired"></select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Simpan Paket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="bandwidth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="bandwidth-modal">&times;</span>
+            <h2 id="bandwidth-modal-title">Tambah Bandwidth</h2>
+            <form id="bandwidth-form">
+                <input type="hidden" id="bw-id">
+                <div class="form-group">
+                    <label>Nama Bandwidth *</label>
+                    <input type="text" id="bw-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Download *</label>
+                        <input type="number" id="bw-down" min="1" value="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Satuan</label>
+                        <select id="bw-down-unit"><option>Mbps</option><option>Kbps</option></select>
+                    </div>
+                </div>
+                <div class="form-group form-switch-row">
+                    <label class="switch">
+                        <input type="checkbox" id="bw-symmetric" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="switch-text">Simetris — upload otomatis sama dengan download</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Upload *</label>
+                        <input type="number" id="bw-up" min="1" value="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Satuan</label>
+                        <select id="bw-up-unit"><option>Mbps</option><option>Kbps</option></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Rate-Limit (otomatis — boleh diubah manual)</label>
+                    <input type="text" id="bw-burst" placeholder="contoh: 7M/7M 8M/8M 5152k/5152k 10/10 8 3430k/3430k">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Burst Upload (Mbps)</label>
+                        <input type="number" id="bwin-bup" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Burst Download (Mbps)</label>
+                        <input type="number" id="bwin-bdown" min="1">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Durasi Burst Aktual (detik)</label>
+                        <input type="number" id="bwin-dur" min="1" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Priority (1-8)</label>
+                        <input type="number" id="bwin-prio" min="1" max="8" value="8">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Burst Threshold (%)</label>
+                        <input type="text" inputmode="decimal" id="bwin-th" value="73.6">
+                    </div>
+                    <div class="form-group">
+                        <label>Limit-At / CIR (%)</label>
+                        <input type="text" inputmode="decimal" id="bwin-la" value="49">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Simpan Bandwidth</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="rate-modal" class="modal">
+        <div class="modal-content" style="max-width:460px;">
+            <span class="close" data-close="rate-modal">&times;</span>
+            <h2 id="rate-title">Ubah Speed Profil</h2>
+            <p class="muted" style="font-size:12px; margin-bottom:10px;">Berlaku untuk <b>semua pelanggan</b> dengan profil ini — sesi yang sedang online perlu reconnect agar batas baru aktif.</p>
+            <div class="form-group">
+                <label>Rate Limit (naik/turun) *</label>
+                <input type="text" id="rp-rate" placeholder="cth: 3M/10M atau 512k/2M">
+            </div>
+            <div class="form-group">
+                <label>Preset dari menu Bandwidth</label>
+                <select id="rp-preset"></select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" id="btn-rate-save">Simpan ke Router</button>
+                <span id="rp-info" class="muted" style="font-size:12px;"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="usage-modal" class="modal">
+        <div class="modal-content" style="max-width:640px;">
+            <span class="close" data-close="usage-modal">&times;</span>
+            <h2>Detail Pelanggan PPPoE</h2>
+            <div class="usage-head">
+                <div class="usage-avatar" id="us-avatar">U</div>
+                <div>
+                    <div class="usage-name" id="us-name">-</div>
+                    <div class="muted" id="us-sub">-</div>
+                </div>
+                <span class="pill pill-ok" id="us-status">Online</span>
+            </div>
+            <div class="usage-info">
+                <div><small>IP Address</small><b class="mono" id="us-ip">-</b></div>
+                <div><small>MAC Address</small><b class="mono" id="us-mac">-</b></div>
+                <div><small>Uptime Sesi</small><b class="mono" id="us-uptime">-</b></div>
+                <div><small>Interface</small><b class="mono" id="us-iface">-</b></div>
+            </div>
+            <div class="usage-stats">
+                <div class="ustat">
+                    <small>Hari Ini ↓</small><b id="us-day-rx">0 B</b>
+                    <small>Hari Ini ↑</small><b id="us-day-tx">0 B</b>
+                </div>
+                <div class="ustat">
+                    <small>Bulan Ini ↓</small><b id="us-mon-rx">0 B</b>
+                    <small>Bulan Ini ↑</small><b id="us-mon-tx">0 B</b>
+                </div>
+            </div>
+            <div class="usage-chart-title">Pemakaian 30 Hari Terakhir (unduh &amp; unggah)</div>
+            <div style="height:220px;position:relative;"><canvas id="usage-chart"></canvas></div>
+            <p class="muted" style="font-size:11.5px;margin:10px 0 0;">Pemakaian bersifat kumulatif — tetap tercatat meski perangkat pelanggan mati lampu atau sesi terputus. Terpantau otomatis selama aplikasi berjalan.</p>
+        </div>
+    </div>
+
+    <div id="router-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="router-modal">&times;</span>
+            <h2 id="router-modal-title">Tambah Router</h2>
+            <form id="router-form">
+                <input type="hidden" id="rt-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Router *</label>
+                        <input type="text" id="rt-name" required>
+                    </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>IP Address *</label>
+                        <input type="text" id="rt-ip" placeholder="10.10.10.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Port API</label>
+                        <input type="number" id="rt-port" min="1" max="65535" value="8728">
+                    </div>
+                </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="rt-username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password <span class="muted" style="font-weight:400;">— tersimpan terenkripsi; biarkan kosong bila tidak diubah</span></label>
+                        <input type="password" id="rt-password" placeholder="••••••••  (kosong = tetap pakai password lama)" autocomplete="new-password">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Simpan Router</button>
+                    <button type="button" class="btn btn-ghost" id="btn-test-router">Test Koneksi</button>
+                </div>
+                <div id="rt-test-result" class="test-result" style="display:none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="pool-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="pool-modal">&times;</span>
+            <h2 id="pool-modal-title">Tambah IP Pool</h2>
+            <form id="pool-form">
+                <input type="hidden" id="po-id">
+                <div class="form-group">
+                    <label>Nama Pool *</label>
+                    <input type="text" id="po-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Range IP *</label>
+                        <input type="text" id="po-range" placeholder="10.20.0.2-10.20.0.254" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Router</label>
+                        <select id="po-router"></select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Simpan Pool</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cust-debt-modal" class="modal">
+        <div class="modal-content" style="max-width:560px;">
+            <span class="close" data-close="cust-debt-modal">&times;</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; padding-right:26px;">
+                <h2 id="cd-title" style="margin:0;">Utang Pelanggan</h2>
+                <button class="btn btn-ghost btn-sm" id="cd-partial">Bayar Cicilan</button>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>Keterangan</th><th>Jumlah</th><th>Jatuh Tempo</th><th>Terlambat</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="cd-body"></tbody>
+            </table>
+            <h3 style="font-size:13px; font-weight:700; color:#334155; margin:16px 0 8px;">Riwayat Lunas</h3>
+            <div class="scroll-y" style="max-height:150px; border:1px solid #f1f5f9; border-radius:10px;">
+                <table>
+                    <thead>
+                        <tr><th>Keterangan</th><th>Jumlah</th><th>Dibayar</th></tr>
+                    </thead>
+                    <tbody id="cd-paid"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="partial-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="partial-modal">&times;</span>
+            <h2>Bayar Cicilan</h2>
+            <p class="hint" style="margin-bottom:14px;">Setor nominal bebas — sistem otomatis melunaskan <strong>bulan terlama dulu</strong>. Kelebihan nominal masuk ke saldo pelanggan.</p>
+            <form id="partial-form">
+                <div class="form-group">
+                    <label>Pelanggan *</label>
+                    <select id="pp-customer" required></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nominal Bayar (Rp) *</label>
+                        <input type="number" id="pp-amount" step="1000" min="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Metode</label>
+                        <select id="pp-method">
+                            <option value="Cash">Cash</option>
+                            <option value="Transfer">Transfer Bank</option>
+                            <option value="E-Wallet">E-Wallet</option>
+                            <option value="QRIS">QRIS</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="hint" id="pp-info"></p>
+                <button type="submit" class="btn btn-success">Proses Pembayaran</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="bwgen-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-close="bwgen-modal">&times;</span>
+            <h2>Generate Profil Rate Limit</h2>
+            <p class="hint" style="margin-bottom:14px;">Upload otomatis = download (simetris). Nilai boleh pakai akhiran: <span class="mono">7</span>, <span class="mono">5152k</span>, <span class="mono">10M</span> — dipisah koma/baris baru.</p>
+            <form id="bwgen-form">
+                <div class="form-group">
+                    <label>Daftar Kecepatan *</label>
+                    <textarea id="bg-list" rows="4" placeholder="5, 7, 8, 10, 20&#10;5152k, 3430k" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Satuan Nilai Tanpa Akhiran</label>
+                        <select id="bg-unit"><option>Mbps</option><option>Kbps</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pola Nama</label>
+                        <input type="text" id="bg-pattern" placeholder="PPPOE-{speed}" value="PPPOE-{speed}">
+                    </div>
+                </div>
+                <div class="form-group form-switch-row">
+                    <label class="switch">
+                        <input type="checkbox" id="bg-burst" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="switch-text">Tambah burst otomatis (2&times; rate, contoh 15 Mbps &rarr; burst 30M)</span>
+                </div>
+                <p class="hint" id="bg-preview"></p>
+                <button type="submit" class="btn btn-success">Generate Profil</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../node_modules/chart.js/dist/chart.umd.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>

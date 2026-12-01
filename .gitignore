@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+mikrotik-backend/node_modules/
+
+# Build output
+dist/
+
+# Data lokal & secrets — JANGAN PERNAH commit (data pelanggan produksi!)
+database/
+mikrotik-backend/secrets.env
+mikrotik-backend/mikrotik.db*
+mikrotik-backend/*.db-shm
+mikrotik-backend/*.db-wal
+
+# Debug / tool leftovers
+diag-electron.js
+diag-result.txt
+test-node-now.js
+.mimosa/
+.v2c/
+.video_agent/

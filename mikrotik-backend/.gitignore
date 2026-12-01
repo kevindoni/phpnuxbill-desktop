@@ -1,0 +1,9 @@
+# Kredensial backend — JANGAN pernah di-commit
+secrets.env
+
+# Database lokal
+mikrotik.db
+mikrotik.db-shm
+mikrotik.db-wal
+
+node_modules/
